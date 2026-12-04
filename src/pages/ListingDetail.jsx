@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api';
+import FavoriteButton from '../components/FavoriteButton';
 import { formatPrice, roomTypeLabel } from '../utils';
 
 export default function ListingDetail() {
@@ -66,7 +67,10 @@ export default function ListingDetail() {
         </div>
 
         <div>
-          <h1>{listing.title}</h1>
+          <div className="title-row">
+            <h1>{listing.title}</h1>
+            <FavoriteButton listing={listing} />
+          </div>
           <p className="price big">{formatPrice(listing.price)} / month</p>
 
           <p>
