@@ -18,6 +18,8 @@ export default function Navbar() {
         </Link>
 
         <div className="nav-links">
+          <Link to="/listings">Browse</Link>
+
           {!user && (
             <>
               <Link to="/login">Login</Link>
